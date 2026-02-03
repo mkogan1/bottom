@@ -200,3 +200,12 @@ fn test_help() {
 fn test_arg_custom_title() {
     run_and_kill(&["--terminal-title", "custom test title"]);
 }
+
+/// Test that --only_avg_cpu flag is recognized.
+#[test]
+fn test_only_avg_cpu_flag() {
+    // Just verify that the flag is recognized without error
+    btm_command(&["--only_avg_cpu", "--help"])
+        .assert()
+        .success();
+}

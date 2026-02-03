@@ -312,3 +312,8 @@ fn test_no_spurious_deprecated_warnings() {
 fn test_config_custom_title() {
     run_and_kill_cfg("./tests/valid_configs/custom_title.toml");
 }
+
+#[test]
+fn test_only_avg_cpu() {
+    run_and_kill_cfg("./tests/valid_configs/only_avg_cpu.toml");
+}
