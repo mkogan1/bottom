@@ -49,6 +49,7 @@ pub struct AppConfigFields {
     pub cpu_legend_position: CpuLegendPosition,
     pub show_average_cpu: bool, // TODO: Unify this in CPU options
     pub show_cpu_decimal: bool,
+    pub only_avg_cpu: bool,
     pub use_current_cpu_total: bool,
     pub unnormalized_cpu: bool,
     pub process_data_request_kind: ProcessDataRequestKind,
