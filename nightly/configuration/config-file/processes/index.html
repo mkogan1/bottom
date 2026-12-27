@@ -719,6 +719,8 @@
       
         
       
+        
+      
     
     
     
@@ -857,7 +859,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../usage/widgets/process/" class="md-nav__link">
+      <a href="../../../usage/widgets/processes/" class="md-nav__link">
         
   
   
@@ -977,6 +979,34 @@
     
   
     Disk I/O Graph Widget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usage/widgets/gpu-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU Graph Widget
   
 
     
@@ -1165,6 +1195,8 @@
       
         
           
+        
+      
         
       
         
@@ -1455,6 +1487,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Default Sort Column">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sort-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sort Mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1537,6 +1586,34 @@
     
   
     Disk I/O Graph Widget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gpu-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU Graph Widget
   
 
     
@@ -1870,14 +1947,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../contribution/development/dev_env/" class="md-nav__link">
+      <a href="../../../contribution/development/dev_tips/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Development Environment
+    Development Tips
   
 
     
@@ -2085,7 +2162,12 @@
 <tr>
 <td><code>get_threads</code></td>
 <td>Boolean</td>
-<td>Gather process thread information.</td>
+<td>Gather process thread information. Linux only.</td>
+</tr>
+<tr>
+<td><code>highlight_containers</code></td>
+<td>Boolean</td>
+<td>Highlight names and commands for processes in containers, defaults to false. Linux only.</td>
 </tr>
 <tr>
 <td><code>hide_k_threads</code></td>
@@ -2147,20 +2229,42 @@
 <td>Boolean</td>
 <td>Show process CPU% usage without averaging over the number of CPU cores.</td>
 </tr>
+<tr>
+<td><code>sort_mode</code></td>
+<td>String</td>
+<td>The default sort mode for string columns. One of <code>"Lexical"</code> or <code>"Natural"</code>. Defaults to <code>"Lexical"</code>.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="columns"><a class="toclink" href="#columns">Columns</a></h2>
+<p>For more info on what columns are available, see the <a href="../../../usage/widgets/processes/">widget page</a>.</p>
 <p>You can configure which columns are shown by the process widget by setting the <code>columns</code> setting:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[processes]</span>
 <span class="c1"># Pick which columns you want to use in any order.</span>
-<span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"cpu%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mem%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"pid"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"read"</span><span class="p">,</span><span class="w"> </span><span class="s2">"write"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tread"</span><span class="p">,</span><span class="w"> </span><span class="s2">"twrite"</span><span class="p">,</span><span class="w"> </span><span class="s2">"state"</span><span class="p">,</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="s2">"time"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gmem%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gpu%"</span><span class="p">]</span>
+<span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"cpu%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mem%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mem"</span><span class="p">,</span><span class="w"> </span><span class="s2">"virt"</span><span class="p">,</span><span class="w"> </span><span class="s2">"swap"</span><span class="p">,</span><span class="w"> </span><span class="s2">"pid"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"command"</span><span class="p">,</span><span class="w"> </span><span class="s2">"read"</span><span class="p">,</span><span class="w"> </span><span class="s2">"write"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tread"</span><span class="p">,</span><span class="w"> </span><span class="s2">"twrite"</span><span class="p">,</span><span class="w"> </span><span class="s2">"state"</span><span class="p">,</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="s2">"uid"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gid"</span><span class="p">,</span><span class="w"> </span><span class="s2">"group"</span><span class="p">,</span><span class="w"> </span><span class="s2">"time"</span><span class="p">,</span><span class="w"> </span><span class="s2">"priority"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gmem"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gmem%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gpu%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"count"</span><span class="p">,</span><span class="w"> </span><span class="s2">"container"</span><span class="p">,</span><span class="w"> </span><span class="s2">"totalmem"</span><span class="p">,</span><span class="w"> </span><span class="s2">"totalvirt"</span><span class="p">,</span><span class="w"> </span><span class="s2">"pss"</span><span class="p">,</span><span class="w"> </span><span class="s2">"private"</span><span class="p">]</span>
 </code></pre></div>
+<p>By default, the following columns are used:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[processes]</span>
+<span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"PID"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"CPU%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Mem%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Virt"</span><span class="p">,</span><span class="w"> </span><span class="s2">"R/s"</span><span class="p">,</span><span class="w"> </span><span class="s2">"W/s"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T.Read"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T.Write"</span><span class="p">,</span><span class="w"> </span><span class="s2">"User"</span><span class="p">,</span><span class="w"> </span><span class="s2">"State"</span><span class="p">,</span><span class="w"> </span><span class="s2">"GMem%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"GPU%"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Priority"</span><span class="p">]</span>
+</code></pre></div>
+<p>The values are case-insensitive.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Note that there are also some columns that only work on certain platforms:</p>
+<ul>
+<li><code>nice</code>, <code>gid</code>, and <code>group</code> only work on Unix platforms</li>
+<li><code>threads</code> only works on Linux and macOS at the moment</li>
+<li><code>container</code>, <code>pss</code>, and <code>private</code> only work on Linux.</li>
+</ul>
+<p>Additionally, some columns may not work if certain features are disabled during compilation
+(e.g. the GPU columns will not work if the <code>gpu</code> feature is disabled).</p>
+</div>
 <h2 id="default-sort-column"><a class="toclink" href="#default-sort-column">Default Sort Column</a></h2>
 <p>By default, the process widget starts sorted by CPU usage in descending order. You can change the column it sorts by at startup:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[processes]</span>
 <span class="n">default_sort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mem"</span>
 </code></pre></div>
-<p>Any of the column names accepted by <code>columns</code> work here (e.g. <code>"cpu%"</code>, <code>"mem"</code>, <code>"pid"</code>, <code>"name"</code>, <code>"read"</code>). If the
+<p>Any of the column names accepted by <code>columns</code> work here (e.g. <code>"cpu%"</code>, <code>"mem"</code>, <code>"pid"</code>, <code>"name"</code>, <code>"read"</code>, <code>"threads"</code>). If the
 column you pick is not actually shown by the widget, the built-in default is used instead.</p>
 <p>The same setting is also exposed as a CLI flag, which takes precedence over the config file:</p>
 <div class="highlight"><pre><span></span><code>btm --process_default_sort mem
@@ -2169,6 +2273,13 @@ column you pick is not actually shown by the widget, the built-in default is use
 <div class="highlight"><pre><span></span><code><span class="k">[processes]</span>
 <span class="n">sort_order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Ascending"</span>
 </code></pre></div>
+<h3 id="sort-mode"><a class="toclink" href="#sort-mode">Sort Mode</a></h3>
+<p>By default, string columns use lexicographic sorting (e.g. <code>"proc10"</code> comes before <code>"proc2"</code>).
+You can enable natural sort ordering to take numbers in the string into account (e.g. now <code>"proc10"</code> comes after <code>"proc2"</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="k">[processes]</span>
+<span class="n">sort_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Natural"</span>
+</code></pre></div>
+<p>Can be set to either <code>"Lexical"</code> (the default) or <code>"Natural"</code>.</p>
 
 
 
@@ -2189,7 +2300,7 @@ column you pick is not actually shown by the widget, the built-in default is use
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="July 27, 2026 00:37:20">July 27, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 24, 2026 21:05:58">December 24, 2026</span>
   </span>
 
     

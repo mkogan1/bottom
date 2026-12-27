@@ -12,7 +12,7 @@
         <meta name="author" content="Clement Tsang">
       
       
-        <link rel="canonical" href="https://bottom.pages.dev/stable/usage/widgets/process/">
+        <link rel="canonical" href="https://bottom.pages.dev/stable/usage/widgets/processes/">
       
       
         <link rel="prev" href="../network-graph/">
@@ -724,6 +724,8 @@
       
         
       
+        
+      
     
     
     
@@ -935,6 +937,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#available-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Available columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sorting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1039,6 +1052,45 @@
     <span class="md-ellipsis">
       
         Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-tracking-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container tracking (Linux)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Container tracking (Linux)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#container-column" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container column
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-entry-highlighting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container entry highlighting
       
     </span>
   </a>
@@ -1272,6 +1324,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../gpu-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU Graph Widget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../battery/" class="md-nav__link">
         
   
@@ -1435,6 +1515,8 @@
       
         
           
+        
+      
         
       
         
@@ -1726,6 +1808,34 @@
     
   
     Disk I/O Graph Widget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../configuration/config-file/gpu-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU Graph Widget
   
 
     
@@ -2059,14 +2169,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../contribution/development/dev_env/" class="md-nav__link">
+      <a href="../../../contribution/development/dev_tips/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Development Environment
+    Development Tips
   
 
     
@@ -2251,7 +2361,7 @@
 
 
   
-    <a href="https://github.com/ClementTsang/bottom/edit/main/docs/content/usage/widgets/process.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/ClementTsang/bottom/edit/main/docs/content/usage/widgets/processes.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
     </a>
@@ -2301,6 +2411,202 @@ for more details.</p>
 <li>GPU memory use percentage</li>
 <li>GPU core utilization percentage</li>
 </ul>
+<h3 id="available-columns"><a class="toclink" href="#available-columns">Available columns</a></h3>
+<p>The process table supports the following columns. Some columns are only available on certain platforms or when built
+with optional features:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Configuration name(s)</th>
+<th>Description</th>
+<th>Availability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU%</td>
+<td><code>cpu%</code></td>
+<td>CPU usage</td>
+<td></td>
+</tr>
+<tr>
+<td>Mem</td>
+<td><code>mem</code></td>
+<td>Memory usage as a value</td>
+<td></td>
+</tr>
+<tr>
+<td>Mem%</td>
+<td><code>mem%</code></td>
+<td>Memory usage as a percentage</td>
+<td></td>
+</tr>
+<tr>
+<td>Virt</td>
+<td><code>virt</code></td>
+<td>Virtual memory usage</td>
+<td></td>
+</tr>
+<tr>
+<td>Swap</td>
+<td><code>swap</code></td>
+<td>Swap usage</td>
+<td></td>
+</tr>
+<tr>
+<td>PID</td>
+<td><code>pid</code></td>
+<td>Process ID</td>
+<td></td>
+</tr>
+<tr>
+<td>Count</td>
+<td><code>count</code></td>
+<td>Number of processes in a grouped entry</td>
+<td>Only available when <a href="#grouping">grouping</a> processes</td>
+</tr>
+<tr>
+<td>Name</td>
+<td><code>name</code></td>
+<td>Process name</td>
+<td></td>
+</tr>
+<tr>
+<td>Command</td>
+<td><code>command</code></td>
+<td>Full process command</td>
+<td></td>
+</tr>
+<tr>
+<td>R/s</td>
+<td><code>read</code></td>
+<td>Disk reads per second</td>
+<td></td>
+</tr>
+<tr>
+<td>W/s</td>
+<td><code>write</code></td>
+<td>Disk writes per second</td>
+<td></td>
+</tr>
+<tr>
+<td>T.Read</td>
+<td><code>tread</code></td>
+<td>Total amount read from disk</td>
+<td></td>
+</tr>
+<tr>
+<td>T.Write</td>
+<td><code>twrite</code></td>
+<td>Total amount written to disk</td>
+<td></td>
+</tr>
+<tr>
+<td>State</td>
+<td><code>state</code></td>
+<td>Process state</td>
+<td>Only available when <em>not</em> <a href="#grouping">grouping</a> processes</td>
+</tr>
+<tr>
+<td>User</td>
+<td><code>user</code></td>
+<td>Process owner</td>
+<td></td>
+</tr>
+<tr>
+<td>UID</td>
+<td><code>uid</code></td>
+<td>Effective user ID (SID on Windows)</td>
+<td></td>
+</tr>
+<tr>
+<td>GID</td>
+<td><code>gid</code></td>
+<td>Group ID</td>
+<td>Unix only</td>
+</tr>
+<tr>
+<td>Group</td>
+<td><code>group</code></td>
+<td>Process owner's group</td>
+<td>Unix only</td>
+</tr>
+<tr>
+<td>Time</td>
+<td><code>time</code></td>
+<td>Process uptime</td>
+<td></td>
+</tr>
+<tr>
+<td>Nice</td>
+<td><code>nice</code></td>
+<td>Nice value</td>
+<td>Unix only</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td><code>priority</code></td>
+<td>Process priority</td>
+<td></td>
+</tr>
+<tr>
+<td>GMem</td>
+<td><code>gmem</code></td>
+<td>GPU memory usage as a value</td>
+<td>GPU feature must be enabled at build-time</td>
+</tr>
+<tr>
+<td>GMem%</td>
+<td><code>gmem%</code></td>
+<td>GPU memory usage as a percentage</td>
+<td>GPU feature must be enabled at build-time</td>
+</tr>
+<tr>
+<td>GPU%</td>
+<td><code>gpu%</code></td>
+<td>GPU utilization</td>
+<td>GPU feature must be enabled at build-time</td>
+</tr>
+<tr>
+<td>Threads</td>
+<td><code>threads</code></td>
+<td>Number of process threads</td>
+<td>Linux and macOS only</td>
+</tr>
+<tr>
+<td>TotalMem</td>
+<td><code>totalmem</code></td>
+<td>Memory + swap usage as a value</td>
+<td></td>
+</tr>
+<tr>
+<td>TotalVirt</td>
+<td><code>totalvirt</code></td>
+<td>Sum of memory, swap, and virtual memory as a value</td>
+<td></td>
+</tr>
+<tr>
+<td>Container</td>
+<td><code>container</code></td>
+<td>Whether the process is running under a container</td>
+<td>Linux only</td>
+</tr>
+<tr>
+<td>PSS</td>
+<td><code>pss</code></td>
+<td>Proportional set size</td>
+<td>Linux only</td>
+</tr>
+<tr>
+<td>Private</td>
+<td><code>private</code></td>
+<td>Private memory (clean + dirty)</td>
+<td>Linux only</td>
+</tr>
+</tbody>
+</table>
+<p>Memory columns can be toggled between values and percentages with <span class="keys"><kbd>%</kbd></span>.</p>
 <p>See <a href="../../../configuration/config-file/processes/">the processes configuration page</a> on how to customize which columns
 are shown.</p>
 <h3 id="sorting"><a class="toclink" href="#sorting">Sorting</a></h3>
@@ -2320,12 +2626,14 @@ is added together when displayed.</p>
 
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p>Note that the process state and user columns are disabled in this mode.</p>
+<p>Note that the process state column is disabled in this mode. If grouped processes have different users, UIDs,
+GIDs, or groups, the column will show the number of distinct values (e.g. "2 users") instead.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>Note that if tree mode is also active, processes cannot be grouped together due to the behaviour of the two modes
 somewhat clashing. This also reflects with default modes like <code>group_processes</code>.</p>
+<p>On Linux, process threads are grouped separately from processes, even when they have the same name.</p>
 </div>
 <h3 id="process-termination"><a class="toclink" href="#process-termination">Process termination</a></h3>
 <p>Pressing <span class="keys"><kbd class="key-d">d</kbd><span>+</span><kbd class="key-d">d</kbd></span> or <span class="keys"><kbd class="key-f9">F9</kbd></span> will allow you to terminate the currently selected process/process group. On Unix-like
@@ -2351,6 +2659,7 @@ Linux, macOS, and FreeBSD), then a simpler termination screen with just yes or n
 <p>A process in tree mode can also be "collapsed", hiding its children and any descendants, using the either the <span class="keys"><kbd class="key-minus">-</kbd></span>,
 <span class="keys"><kbd class="key-plus">+</kbd></span>, or <span class="keys"><kbd class="key-arrow-left">Left</kbd></span> keys, or clicking on an entry. It can be expanded by using the <span class="keys"><kbd class="key-minus">-</kbd></span>, <span class="keys"><kbd class="key-plus">+</kbd></span>, or <span class="keys"><kbd class="key-arrow-right">Right</kbd></span>
 keys, or by clicking on the entry again. The <span class="keys"><kbd class="key-space">Space</kbd></span> key can also be used to toggle between the collapsed and expanded states.</p>
+<p>Note that if threads are enabled, they are skipped in the aggregation when collapsing to avoid double counting.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>Note that if tree mode is active, processes cannot be grouped together due to the behaviour of the two modes
@@ -2362,6 +2671,8 @@ somewhat clashing. This also reflects with default modes like <code>group_proces
     <img src="../../../assets/screenshots/process/process_full.webp" alt="A picture of a process widget using full commands."/>
 </figure>
 
+<p>Press <span class="keys"><kbd class="key-w">w</kbd></span> to instead open the selected process's complete command in a wrapped, scrollable view. Note that if processes are grouped, this will not
+work, and you'll be asked to ungroup them first.</p>
 <h3 id="search"><a class="toclink" href="#search">Search</a></h3>
 <p>Pressing <span class="keys"><kbd class="key-slash">/</kbd></span> or <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f">f</kbd></span> will open up the search sub-widget. By default, just typing in something will search by the process name.</p>
 <figure>
@@ -2451,9 +2762,29 @@ somewhat clashing. This also reflects with default modes like <code>group_proces
 <td>Matches by user; supports regex</td>
 </tr>
 <tr>
+<td><code>uid</code></td>
+<td><code>uid=1000</code></td>
+<td>Matches by effective UID (SID on Windows); supports regex</td>
+</tr>
+<tr>
+<td><code>gid</code></td>
+<td><code>gid=1000</code></td>
+<td>Matches by effective GID; supports regex (Unix only)</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td><code>group=wheel</code></td>
+<td>Matches by group; supports regex (Unix only)</td>
+</tr>
+<tr>
 <td><code>state</code></td>
 <td><code>state=running</code></td>
 <td>Matches by state; supports regex</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td><code>threads &gt; 10</code></td>
+<td>Matches the threads column; supports comparison operators (Linux/macOS only)</td>
 </tr>
 <tr>
 <td><code>()</code></td>
@@ -2589,6 +2920,30 @@ somewhat clashing. This also reflects with default modes like <code>group_proces
 </tr>
 </tbody>
 </table>
+<h3 id="container-tracking-linux"><a class="toclink" href="#container-tracking-linux">Container tracking (Linux)</a></h3>
+<p>Bottom offers two ways to track whether a process is running under a container.</p>
+<h4 id="container-column"><a class="toclink" href="#container-column">Container column</a></h4>
+<p>On Linux, you can enable the container column to see whether a process is spawned from within a container:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[processes]</span>
+<span class="n">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pid"</span><span class="p">,</span><span class="w"> </span><span class="s2">"name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"container"</span><span class="p">]</span>
+</code></pre></div>
+<p>This checks the process' cgroup information to see
+if it has labels for one of the following:</p>
+<ul>
+<li>Docker</li>
+<li>Podman</li>
+<li>containerd</li>
+<li>CRI-O</li>
+<li>LXC</li>
+<li>Kubernetes</li>
+</ul>
+<p>If there are multiple labels, we'll generally take the first one; if there is not one or something that
+is not recognized, it'll just be <code>"N/A"</code>.</p>
+<h4 id="container-entry-highlighting"><a class="toclink" href="#container-entry-highlighting">Container entry highlighting</a></h4>
+<p>On Linux, set <code>processes.highlight_containers = true</code> to highlight the Name/Command cells for processes that
+are running under a supported container type. To customize the colour, set the <code>container_text</code> style under
+<code>[styles.widgets]</code>.</p>
+<p>In grouped mode, a row is highlighted only if at least one process in the group is being run under a container.</p>
 <h2 id="key-bindings"><a class="toclink" href="#key-bindings">Key bindings</a></h2>
 <p>Note that key bindings are generally case-sensitive.</p>
 <h3 id="process-table"><a class="toclink" href="#process-table">Process table</a></h3>
@@ -2643,6 +2998,10 @@ somewhat clashing. This also reflects with default modes like <code>group_proces
 <tr>
 <td><span class="keys"><kbd class="key-P">P</kbd></span></td>
 <td>Toggle between showing the full command or just the process name</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-w">w</kbd></span></td>
+<td>Show the full command in a wrapped view</td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f">f</kbd></span> , <span class="keys"><kbd class="key-slash">/</kbd></span></td>
@@ -2831,7 +3190,7 @@ somewhat clashing. This also reflects with default modes like <code>group_proces
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 8, 2026 05:34:02">May 8, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 24, 2026 22:25:36">December 24, 2026</span>
   </span>
 
     

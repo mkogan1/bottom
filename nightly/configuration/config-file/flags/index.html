@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://bottom.pages.dev/stable/configuration/config-file/flags/">
       
       
-        <link rel="prev" href="../disk-io-graph/">
+        <link rel="prev" href="../gpu-graph/">
       
       
         <link rel="next" href="../layout/">
@@ -719,6 +719,8 @@
       
         
       
+        
+      
     
     
     
@@ -857,7 +859,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../usage/widgets/process/" class="md-nav__link">
+      <a href="../../../usage/widgets/processes/" class="md-nav__link">
         
   
   
@@ -977,6 +979,34 @@
     
   
     Disk I/O Graph Widget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usage/widgets/gpu-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU Graph Widget
   
 
     
@@ -1165,6 +1195,8 @@
       
         
           
+        
+      
         
       
         
@@ -1457,6 +1489,34 @@
     
   
     Disk I/O Graph Widget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gpu-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU Graph Widget
   
 
     
@@ -1800,14 +1860,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../contribution/development/dev_env/" class="md-nav__link">
+      <a href="../../../contribution/development/dev_tips/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Development Environment
+    Development Tips
   
 
     
@@ -2021,6 +2081,11 @@ each time:</p>
 </thead>
 <tbody>
 <tr>
+<td><code>terminal_title</code></td>
+<td>String</td>
+<td>Sets a custom string displayed in the terminal title; add <code>{hostname}</code> to substitute it for your hostname.</td>
+</tr>
+<tr>
 <td><code>hide_avg_cpu</code></td>
 <td>Boolean</td>
 <td>Deprecated - use <code>cpu.hide_avg_cpu</code>. Hides the average CPU usage.</td>
@@ -2107,7 +2172,7 @@ each time:</p>
 </tr>
 <tr>
 <td><code>default_widget_type</code></td>
-<td>String (one of ["cpu", "proc", "net", "temp", "mem", "disk"], same as layout options)</td>
+<td>String (one of ["cpu", "proc", "net", "temp", "mem", "disk", "temp_graph", "disk_io_graph", "gpu", "batt"], same as layout options)</td>
 <td>Sets the default widget type, use --help for more info.</td>
 </tr>
 <tr>
@@ -2308,7 +2373,7 @@ each time:</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../disk-io-graph/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Disk I/O Graph Widget">
+          <a href="../gpu-graph/" class="md-footer__link md-footer__link--prev" aria-label="Previous: GPU Graph Widget">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2318,7 +2383,7 @@ each time:</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Disk I/O Graph Widget
+                GPU Graph Widget
               </div>
             </div>
           </a>

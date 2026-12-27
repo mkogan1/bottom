@@ -719,6 +719,8 @@
       
         
       
+        
+      
     
     
     
@@ -857,7 +859,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../usage/widgets/process/" class="md-nav__link">
+      <a href="../../usage/widgets/processes/" class="md-nav__link">
         
   
   
@@ -977,6 +979,34 @@
     
   
     Disk I/O Graph Widget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/widgets/gpu-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU Graph Widget
   
 
     
@@ -1355,6 +1385,8 @@
       
         
       
+        
+      
     
     
     
@@ -1625,6 +1657,34 @@
     
   
     Disk I/O Graph Widget
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config-file/gpu-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU Graph Widget
   
 
     
@@ -1958,14 +2018,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../contribution/development/dev_env/" class="md-nav__link">
+      <a href="../../contribution/development/dev_tips/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Development Environment
+    Development Tips
   
 
     
@@ -2171,6 +2231,10 @@ see information on these options by running <code>btm -h</code>, or run <code>bt
 </thead>
 <tbody>
 <tr>
+<td><code>--terminal_title</code></td>
+<td>Sets a custom string displayed in the terminal title; add <code>{hostname}</code> to substitute it for your hostname.</td>
+</tr>
+<tr>
 <td><code>--autohide_time</code></td>
 <td>Temporarily shows the time scale in graphs.</td>
 </tr>
@@ -2179,7 +2243,7 @@ see information on these options by running <code>btm -h</code>, or run <code>bt
 <td>Hides graphs and uses a more basic look.</td>
 </tr>
 <tr>
-<td><code>-C</code>, <code>--config_location &lt;PATH&gt;</code></td>
+<td><code>-C</code>, <code>--config &lt;PATH&gt;</code></td>
 <td>Sets the location of the config file.</td>
 </tr>
 <tr>
@@ -2282,7 +2346,7 @@ see information on these options by running <code>btm -h</code>, or run <code>bt
 </tr>
 <tr>
 <td><code>--get_threads</code></td>
-<td>Also gather process thread information.</td>
+<td>Also gather process thread information (Linux-only).</td>
 </tr>
 <tr>
 <td><code>-g, --group_processes</code></td>
@@ -2360,7 +2424,7 @@ see information on these options by running <code>btm -h</code>, or run <code>bt
 <tbody>
 <tr>
 <td><code>--cpu_left_legend</code></td>
-<td>Puts the CPU chart legend on the left side.</td>
+<td>Puts the CPU chart legend on the left side. Takes precedence over <code>cpu.legend_position</code>.</td>
 </tr>
 <tr>
 <td><code>--default_cpu_entry</code></td>
@@ -2483,10 +2547,19 @@ see information on these options by running <code>btm -h</code>, or run <code>bt
 <tbody>
 <tr>
 <td><code>--theme &lt;SCHEME&gt;</code></td>
-<td>Use a built-in colour theme, use '--help' for info on the colours.</td>
+<td>Use a built-in colour theme, or <code>auto</code>/<code>dark</code>/<code>light</code> for dark/light detection.</td>
+</tr>
+<tr>
+<td><code>--theme_dark &lt;SCHEME&gt;</code></td>
+<td>Theme for dark backgrounds (or when <code>--theme dark</code> is set).</td>
+</tr>
+<tr>
+<td><code>--theme_light &lt;SCHEME&gt;</code></td>
+<td>Theme for light backgrounds (or when <code>--theme light</code> is set).</td>
 </tr>
 </tbody>
 </table>
+<p>Use <code>--help</code> for more info on the colour themes and options.</p>
 <h2 id="other-options"><a class="toclink" href="#other-options">Other Options</a></h2>
 <table>
 <thead>
